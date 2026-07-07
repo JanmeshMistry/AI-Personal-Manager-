@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI PM Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>AI PM Assistant</h1>
+      <p class="subtitle">Paste your meeting notes, get back structured tasks.</p>
+    </header>
+
+    <!-- step 1: input -->
+    <section class="card">
+      <h2>1. Paste your notes</h2>
+      <textarea id="notesInput" rows="8" placeholder="e.g. Sarah will finalize the Q3 budget by next Friday. John needs to review the contract ASAP."></textarea>
+      <div class="row">
+        <button id="extractBtn">Extract Tasks</button>
+        <span id="extractStatus" class="status-text"></span>
+      </div>
+    </section>
+
+    <!-- step 2: preview extracted tasks -->
+    <section class="card" id="previewSection" style="display:none;">
+      <h2>2. Review extracted tasks</h2>
+      <div id="previewList" class="preview-list"></div>
+      <div class="row">
+        <button id="addAllBtn">Add All to Task List</button>
+      </div>
+    </section>
+
+    <!-- step 3: task list -->
+    <section class="card">
+      <div class="row space-between">
+        <h2>3. Task List</h2>
+        <button id="exportBtn" class="secondary">Export CSV</button>
+      </div>
+
+      <div class="filters">
+        <select id="filterOwner"><option value="">All Owners</option></select>
+        <select id="filterStatus">
+          <option value="">All Statuses</option>
+          <option value="todo">To Do</option>
+          <option value="in_progress">In Progress</option>
+          <option value="done">Done</option>
+        </select>
+        <select id="filterPriority">
+          <option value="">All Priorities</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <button id="refreshBtn" class="secondary">Refresh</button>
+      </div>
+
+      <table id="taskTable">
+        <thead>
+          <tr>
+            <th>Description</th>
+            <th>Owner</th>
+            <th>Due Date</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="taskTableBody"></tbody>
+      </table>
+      <p id="emptyState" class="empty-state" style="display:none;">No tasks yet. Paste some notes above to get started.</p>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
